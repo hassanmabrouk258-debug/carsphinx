@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كارسفينكس — CarSphinx | فخامة الطريق، بلمسة ذكاء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #09090b;
+      --bg-secondary: #111115;
+      --bg-card: #16161c;
+      --bg-elevated: #1e1e26;
+      --gold: #d4af37;
+      --gold-light: #f0d36a;
+      --gold-dark: #9e7e1c;
+      --crimson: #dc2626;
+      --emerald: #10b981;
+      --text-primary: #f8fafc;
+      --text-secondary: #b8bcc8;
+      --text-muted: #7c8294;
+      --border: rgba(212, 175, 55, 0.24);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-gold: 0 12px 32px rgba(212, 175, 55, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(220, 38, 38, 0.08), transparent 35%),
+        var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1240px, 92%);
+      margin-inline: auto;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      color: #09090b;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-count {
+      background: var(--crimson);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      padding: 44px 0 34px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card {
+      background:
+        linear-gradient(155deg, rgba(16, 16, 22, 0.88), rgba(9, 9, 11, 0.94)),
+        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 12px 0;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .stat-num {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .side-showcase {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .promo-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .hero-car-banner {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+      height: 165px;
+      margin-bottom: 12px;
+    }
+
+    .hero-car-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-car-caption {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 10px 14px;
+      background: linear-gradient(to top, rgba(9, 9, 11, 0.92), transparent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .coupon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px dashed var(--gold);
+      color: var(--gold-light);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 38px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: 1.6rem;
+      font-weight: 900;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: var(--bg-card);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+    }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .search-input {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      min-width: 220px;
+      font-size: 0.88rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border);
+    }
+
+    .product-thumb {
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #121217;
+      border-bottom: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-thumb img {
+      transform: scale(1.06);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.82);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(4px);
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .product-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .product-desc {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .product-foot {
+      padding: 0 16px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .price span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .social-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .social-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .platform-name {
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .url-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      color: var(--gold-light);
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .script-box {
+      background: rgba(255, 255, 255, 0.025);
+      border-right: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .hashtags-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .sheets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .sheet-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sheet-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .qr-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 10px;
+      width: fit-content;
+      margin-inline: auto;
+    }
+
+    .team-editor {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .team-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .team-chip {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .share-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.86rem;
+    }
+
+    .field input:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 90;
+      display: none;
+      justify-content: flex-start;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(430px, 94vw);
+      background: var(--bg-secondary);
+      height: 100%;
+      border-left: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .cart-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      margin-top: 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(600px, 96vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 120;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--gold);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 46px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-secondary);
+      padding: 26px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .printable-area {
+      display: none;
+    }
+
+    @media print {
+      body > *:not(.printable-area) {
+        display: none !important;
+      }
+      .printable-area {
+        display: block !important;
+        background: #ffffff;
+        color: #111111;
+      }
+      .print-page {
+        page-break-after: always;
+        padding: 28px;
+        border: 2px solid #111111;
+        margin-bottom: 16px;
+        min-height: 94vh;
+      }
+      .print-page:last-child {
+        page-break-after: auto;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-label="شعار كارسفينكس">
+          <path d="M24 4L40 10V23C40 33.4 33.2 41.7 24 44C14.8 41.7 8 33.4 8 23V10L24 4Z" fill="#18181f" stroke="#d4af37" stroke-width="2.5"/>
+          <path d="M15 26L18 19H30L33 26V32H29V29H19V32H15V26Z" fill="#f0d36a"/>
+          <circle cx="19.5" cy="25" r="1.6" fill="#09090b"/>
+          <circle cx="28.5" cy="25" r="1.6" fill="#09090b"/>
+        </svg>
+        <div>
+          <div class="brand-title"><span class="gold-text">كارسفينكس</span> | CarSphinx</div>
+          <div class="brand-sub">فخامة الطريق، بلمسة ذكاء • مشروع مبادئ الأعمال الإلكترونية</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#products">المنتجات</a>
+        <a href="#social">السوشيال والريلز</a>
+        <a href="#sheets">أوراق التسليم الـ 4</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" onclick="openSocialEditor()">تعديل الروابط</button>
+        <button class="btn btn-gold btn-sm" onclick="toggleCart(true)">
+          السلة <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-card">
+        <span class="badge">🇪🇬 متجر إلكتروني • إشراف د/ محمد السيد</span>
+        <h1><span class="gold-text">كارسفينكس (CarSphinx)</span> لإكسسوارات السيارات الذكية</h1>
+        <p>
+          هوية تجارية أصلية بالكامل لمشروع <strong>مبادئ الأعمال الإلكترونية</strong> — تشمل كتالوج منتجات بصور حقيقية،
+          سلة مشتريات بكود خصم <strong>SPHINX15</strong>، فاتورة إلكترونية قابلة للطباعة، وربط مباشر بصفحات المشروع
+          على تيك توك وإنستغرام وفيسبوك مع مولد باركود جاهز للطباعة.
+        </p>
+        <div class="hero-btns">
+          <a href="#products" class="btn btn-gold">تصفح المنتجات الآن</a>
+          <a href="#social" class="btn btn-outline">حملات السوشيال والريلز</a>
+          <a href="#sheets" class="btn btn-outline">تجهيز الأوراق الـ 4</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num">8</div>
+            <div class="stat-label">منتجات مختارة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">3</div>
+            <div class="stat-label">منصات سوشيال + ريلز</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">4</div>
+            <div class="stat-label">أوراق تسليم وباركود</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-showcase">
+        <div class="promo-box">
+          <div class="hero-car-banner">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" alt="مقصورة سيارة فاخرة CarSphinx" />
+            <div class="hero-car-caption">تجهيزات عصرية تناسب كل السيارات في مصر</div>
+          </div>
+          <span class="badge">🔥 كود خصم ترويجي</span>
+          <h3 style="margin-top: 8px; font-size: 1.1rem;">خصم 15% على أول طلب داخل المتجر</h3>
+          <div class="coupon-pill" onclick="copyCoupon()">
+            <span>الكود: <strong>SPHINX15</strong></span>
+            <small>(اضغط للنسخ)</small>
+          </div>
+        </div>
+
+        <div class="promo-box">
+          <h3 style="font-size: 1.05rem; margin-bottom: 8px; color: var(--gold-light);">✨ مميزات متجر CarSphinx</h3>
+          <ul style="list-style: none; font-size: 0.85rem; color: var(--text-secondary); display: grid; gap: 6px;">
+            <li>✅ شحن سريع لجميع محافظات مصر خلال 48 ساعة</li>
+            <li>✅ ضمان استبدال فوري لمدة 14 يوماً على كافة الإكسسوارات</li>
+            <li>✅ معاينة حية لروابط السوشيال والـ QR Code لتسليم المشروع</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>كتالوج منتجات <span class="gold-text">كارسفينكس</span></h2>
+          <p>اختر من بين أحدث إكسسوارات السيارات الذكية والفاخرة</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="cats" id="categoryBtns">
+          <button class="cat-btn active" data-cat="all" onclick="filterCategory('all', this)">الكل</button>
+          <button class="cat-btn" data-cat="tech" onclick="filterCategory('tech', this)">إلكترونيات ذكية</button>
+          <button class="cat-btn" data-cat="interior" onclick="filterCategory('interior', this)">تجهيزات داخلية</button>
+          <button class="cat-btn" data-cat="care" onclick="filterCategory('care', this)">العناية والنظافة</button>
+        </div>
+        <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن منتج..." oninput="renderProducts()" />
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <section id="social">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>حملات السوشيال ميديا <span class="gold-text">والريلز</span></h2>
+          <p>سكربتات تسويقية جاهزة للنشر وروابط منصات المشروع الرسمية</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="openSocialEditor()">تعديل الروابط</button>
+      </div>
+
+      <div class="social-grid" id="socialGrid"></div>
+    </div>
+  </section>
+
+  <section id="sheets">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>أوراق تسليم المشروع <span class="gold-text">(4 أوراق + QR Code)</span></h2>
+          <p>بيانات فريق العمل ورموز الاستجابة السريعة جاهزة للطباعة والمشاركة</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-outline" onclick="copyShareMessage()">📋 نسخ رسالة المشاركة والرابط</button>
+          <button class="btn btn-gold" onclick="printSheets()">🖨️ طباعة أوراق التسليم الـ 4</button>
+        </div>
+      </div>
+
+      <div class="sheets-grid" id="sheetsGrid"></div>
+
+      <div class="team-editor">
+        <h3 style="margin-bottom: 6px; color: var(--gold-light);">فريق العمل المشارك وبيانات المشروع</h3>
+        <div class="team-chips">
+          <span class="team-chip">1. علي مبروك حسن علي</span>
+          <span class="team-chip">2. بيشوي أيمن فايز</span>
+          <span class="team-chip">3. أمينة محمد السيد محمد</span>
+          <span class="team-chip">4. يوسف عبد السيد زكريا</span>
+          <span class="team-chip">5. فاطمة مصطفى إسماعيل</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>اسم المادة / المقرر</label>
+            <input type="text" id="courseName" value="مبادئ الأعمال الإلكترونية (E-Business)" oninput="updateProjectMeta()" />
+          </div>
+          <div class="field">
+            <label>أستاذ المادة</label>
+            <input type="text" id="profName" value="د/ محمد السيد" oninput="updateProjectMeta()" />
+          </div>
+          <div class="field">
+            <label>رابط المتجر الإلكتروني (للـ QR والمشاركة)</label>
+            <input type="text" id="storeUrlInput" value="https://carsphinx-store.demo.eg" oninput="updateProjectMeta()" />
+          </div>
+          <div class="field">
+            <label>أسماء الطلاب المشاركين</label>
+            <input type="text" id="teamNames" value="علي مبروك حسن علي • بيشوي أيمن فايز • أمينة محمد السيد محمد • يوسف عبد السيد زكريا • فاطمة مصطفى إسماعيل" oninput="updateProjectMeta()" />
+          </div>
+        </div>
+
+        <div class="share-bar">
+          <button class="btn btn-gold btn-sm" onclick="copyShareMessage()">📋 نسخ رسالة المشاركة والرابط</button>
+          <button class="btn btn-outline btn-sm" onclick="shareOnWhatsApp()">💬 إرسال عبر واتساب</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong class="gold-text">كارسفينكس — CarSphinx</strong>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">جميع الحقوق محفوظة © 2026 • مشروع مبادئ الأعمال الإلكترونية</div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <a href="#top" class="btn btn-outline btn-sm">العودة للأعلى ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" onclick="if(event.target===this) toggleCart(false)">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>🛒 سلة المشتريات</h3>
+        <button class="btn btn-outline btn-sm" onclick="toggleCart(false)">✕</button>
+      </div>
+
+      <div id="cartItems" style="display: flex; flex-direction: column; gap: 10px; flex: 1;"></div>
+
+      <div style="border-top: 1px solid var(--border-soft); padding-top: 12px;">
+        <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+          <input type="text" id="couponInput" class="search-input" style="min-width: 0; flex: 1;" placeholder="أدخل كود الخصم (SPHINX15)" />
+          <button class="btn btn-outline btn-sm" onclick="applyCoupon()">تطبيق</button>
+        </div>
+
+        <div class="summary-row">
+          <span>المجموع الفرعي:</span>
+          <span id="subTotal">0 ج.م</span>
+        </div>
+        <div class="summary-row" style="color: var(--emerald);">
+          <span>الخصم:</span>
+          <span id="discountVal">0 ج.م</span>
+        </div>
+        <div class="summary-total">
+          <span>الإجمالي النهائي:</span>
+          <span id="grandTotal">0 ج.م</span>
+        </div>
+
+        <button class="btn btn-gold" style="width: 100%; margin-top: 14px;" onclick="openInvoice()">
+          إتمام الطلب وعرض الفاتورة 📄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Social Links Modal -->
+  <div class="modal-backdrop" id="socialModal" onclick="if(event.target===this) closeModal('socialModal')">
+    <div class="modal-box">
+      <div class="drawer-head" style="margin-bottom: 14px;">
+        <h3>🔗 تعديل روابط صفحات السوشيال</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('socialModal')">✕</button>
+      </div>
+      <div style="display: grid; gap: 12px;">
+        <div class="field">
+          <label>رابط تيك توك (TikTok)</label>
+          <input type="text" id="tiktokUrlInput" />
+        </div>
+        <div class="field">
+          <label>رابط إنستغرام (Instagram)</label>
+          <input type="text" id="instaUrlInput" />
+        </div>
+        <div class="field">
+          <label>رابط فيسبوك (Facebook)</label>
+          <input type="text" id="fbUrlInput" />
+        </div>
+        <button class="btn btn-gold" onclick="saveSocialLinks()">حفظ وتحديث الباركود</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invoice Modal -->
+  <div class="modal-backdrop" id="invoiceModal" onclick="if(event.target===this) closeModal('invoiceModal')">
+    <div class="modal-box" id="invoiceContent"></div>
+  </div>
+
+  <!-- Printable Area -->
+  <div class="printable-area" id="printableArea"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "داش كام 4K مزدوجة برؤية ليلية",
+        cat: "tech",
+        catLabel: "إلكترونيات ذكية",
+        price: 2850,
+        tag: "الأكثر مبيعاً",
+        icon: "📹",
+        img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=700&q=80",
+        desc: "تسجيل أمامي وخلفي فائق الوضوح مع مستشعر حركة وربط واي فاي بالهاتف."
+      },
+      {
+        id: 2,
+        name: "حامل هاتف مغناطيسي MagSafe معدني",
+        cat: "interior",
+        catLabel: "تجهيزات داخلية",
+        price: 420,
+        tag: "ثبات فائق",
+        icon: "🧲",
+        img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=700&q=80",
+        desc: "تصميم أنيق من سبائك الألومنيوم بقاعدة دوارة 360 درجة وثبات قوي على المطبات."
+      },
+      {
+        id: 3,
+        name: "منفاخ إطارات رقمي لاسلكي ذكي",
+        cat: "care",
+        catLabel: "العناية والنظافة",
+        price: 1150,
+        tag: "طوارئ",
+        icon: "🛞",
+        img: "https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=700&q=80",
+        desc: "شاشة LED لقياس الضغط بدقة وإيقاف تلقائي عند الوصول للضغط المطلوب."
+      },
+      {
+        id: 4,
+        name: "شاحن سيارة سريع 100W بمنفذين PD",
+        cat: "tech",
+        catLabel: "إلكترونيات ذكية",
+        price: 580,
+        tag: "شحن فائق",
+        icon: "⚡",
+        img: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=700&q=80",
+        desc: "يشحن اللابتوب والهاتف في وقت واحد بأمان كامل وحماية من ارتفاع الحرارة."
+      },
+      {
+        id: 5,
+        name: "فواحة عطرية ذكية بإضاءة محيطية",
+        cat: "interior",
+        catLabel: "تجهيزات داخلية",
+        price: 490,
+        tag: "فخامة",
+        icon: "✨",
+        img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=700&q=80",
+        desc: "تعمل تلقائياً مع حركة السيارة وتنشر روائح فاخرة مع إضاءة LED هادئة."
+      },
+      {
+        id: 6,
+        name: "مكنسة سيارة لاسلكية بقوة شفط 16000Pa",
+        cat: "care",
+        catLabel: "العناية والنظافة",
+        price: 920,
+        tag: "عملي",
+        icon: "🧹",
+        img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=700&q=80",
+        desc: "خفيفة الوزن مع فلتر HEPA قابل للغسل وملحقات للوصول لأدق الزوايا."
+      },
+      {
+        id: 7,
+        name: "شاشة عرض معلومات على الزجاج HUD",
+        cat: "tech",
+        catLabel: "إلكترونيات ذكية",
+        price: 1450,
+        tag: "جديد",
+        icon: "🚘",
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80",
+        desc: "تعرض السرعة وحرارة المحرك واستهلاك الوقود مباشرة في مجال رؤيتك."
+      },
+      {
+        id: 8,
+        name: "منظم مقعد خلفي جلد فاخر متعدد الجيوب",
+        cat: "interior",
+        catLabel: "تجهيزات داخلية",
+        price: 640,
+        tag: "جلد طبيعي",
+        icon: "🎒",
+        img: "https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=700&q=80",
+        desc: "يحمي ظهر المقعد ويوفر مساحات منظمة للتابلت والمشروبات والأغراض اليومية."
+      }
+    ];
+
+    let socialData = [
+      {
+        key: "tiktok",
+        platform: "تيك توك — TikTok",
+        badge: "ريلز انتشار سريع",
+        url: "https://www.tiktok.com/@carssss263",
+        script: "🎬 هوك (أول 3 ثواني): «لو عربيتك لسه مفهوش الـ 3 إكسسوارات دول، فايتك نص متعة السواقة!» — استعراض سريع للداش كام والشاحن السريع مع كود خصم SPHINX15.",
+        hashtags: "#CarSphinx #كارسفينكس #اكسسوارات_سيارات #سيارات_مصر #تيك_توك_مصر"
+      },
+      {
+        key: "instagram",
+        platform: "إنستغرام — Instagram",
+        badge: "هوية بصرية وريلز",
+        url: "https://www.instagram.com/car.spinx_246?evlk=MTVqMWUxcXVycmMxaw==",
+        script: "📸 بوست كاروسيل + ريلز: «فخامة الطريق تبدأ من تفاصيل مقصورتك الداخلية ✨» — صور عالية الجودة للفواحة الذكية ومنظم الجلد مع رابط الطلب المباشر في البايو.",
+        hashtags: "#CarSphinx #LuxuryCarAccessories #CairoCars #مصر #فخامة_الطريق"
+      },
+      {
+        key: "facebook",
+        platform: "فيسبوك — Facebook",
+        badge: "إعلانات وتحويل مبيعات",
+        url: "https://www.facebook.com/share/1JgYdDjUeP/",
+        script: "📢 منشور ترويجي: «عروض إطلاق متجر كارسفينكس 🇪🇬 شحن لجميع المحافظات وضمان استبدال 14 يوم! استخدم كود SPHINX15 واحصل على خصم 15% فوراً.»",
+        hashtags: "#كارسفينكس #متجر_سيارات #عروض_مصر #EBusiness"
+      }
+    ];
+
+    let currentCategory = "all";
+    let cart = [];
+    let discountApplied = false;
+
+    function normalizeUrl(raw) {
+      const clean = (raw || "").trim();
+      if (!clean) return "";
+      if (/^https?:\/\//i.test(clean)) return clean;
+      return "https://" + clean;
+    }
+
+    function buildShareMessage() {
+      const course = document.getElementById("courseName").value.trim();
+      const prof = document.getElementById("profName").value.trim();
+      const team = document.getElementById("teamNames").value.trim();
+      const storeUrl = normalizeUrl(document.getElementById("storeUrlInput").value) || "https://carsphinx-store.demo.eg";
+
+      return [
+        "🚗 *كارسفينكس — CarSphinx* | فخامة الطريق، بلمسة ذكاء",
+        `📚 المقرر: ${course} (${prof})`,
+        `👥 الفريق: ${team}`,
+        "",
+        `🛒 رابط المتجر: ${storeUrl}`,
+        `🎟️ كود الخصم: SPHINX15 (خصم 15%)`,
+        "",
+        "📱 صفحات المشروع الرسمية:",
+        `• تيك توك: ${socialData[0].url}`,
+        `• إنستغرام: ${socialData[1].url}`,
+        `• فيسبوك: ${socialData[2].url}`
+      ].join("\n");
+    }
+
+    function copyShareMessage() {
+      const msg = buildShareMessage();
+      navigator.clipboard?.writeText(msg);
+      showToast("📋 تم نسخ رسالة المشاركة وجميع الروابط!");
+    }
+
+    function shareOnWhatsApp() {
+      const msg = encodeURIComponent(buildShareMessage());
+      window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function filterCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+      const list = PRODUCTS.filter(p => {
+        const matchCat = currentCategory === "all" || p.cat === currentCategory;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center; padding: 30px;">لا توجد منتجات مطابقة لبحثك حالياً.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => `
+        <div class="product-card">
+          <div class="product-thumb">
+            <span class="product-tag">${p.tag}</span>
+            <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend', '<span style=\\'font-size:3rem;\\'>${p.icon}</span>');" />
+          </div>
+          <div class="product-body">
+            <div class="product-cat">${p.catLabel}</div>
+            <div class="product-title">${p.name}</div>
+            <div class="product-desc">${p.desc}</div>
+          </div>
+          <div class="product-foot">
+            <div class="price">${p.price.toLocaleString()} <span>ج.م</span></div>
+            <button class="btn btn-gold btn-sm" onclick="addToCart(${p.id})">+ أضف للسلة</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.qty++;
+      } else {
+        const prod = PRODUCTS.find(p => p.id === id);
+        cart.push({ ...prod, qty: 1 });
+      }
+      updateCartUI();
+      showToast("✅ تم إضافة المنتج إلى السلة");
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      if (code === "SPHINX15") {
+        discountApplied = true;
+        updateCartUI();
+        showToast("🎉 تم تفعيل خصم 15% بنجاح!");
+      } else {
+        showToast("⚠️ كود الخصم غير صحيح، جرب SPHINX15");
+      }
+    }
+
+    function copyCoupon() {
+      navigator.clipboard?.writeText("SPHINX15");
+      document.getElementById("couponInput").value = "SPHINX15";
+      showToast("📋 تم نسخ الكود SPHINX15");
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById("cartCount").textContent = totalItems;
+
+      const container = document.getElementById("cartItems");
+      if (!cart.length) {
+        container.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 40px;">السلة فارغة حالياً — أضف منتجات من الكتالوج!</p>`;
+      } else {
+        container.innerHTML = cart.map(i => `
+          <div class="cart-item">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <img src="${i.img}" alt="${i.name}" style="width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-soft);" />
+              <div>
+                <div style="font-weight: 800; font-size: 0.88rem;">${i.name}</div>
+                <div style="font-size: 0.8rem; color: var(--gold-light);">${(i.price * i.qty).toLocaleString()} ج.م</div>
+              </div>
+            </div>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
+              <span style="font-weight: 800; min-width: 18px; text-align: center;">${i.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const sub = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const disc = discountApplied ? Math.round(sub * 0.15) : 0;
+      const grand = sub - disc;
+
+      document.getElementById("subTotal").textContent = `${sub.toLocaleString()} ج.م`;
+      document.getElementById("discountVal").textContent = `-${disc.toLocaleString()} ج.م`;
+      document.getElementById("grandTotal").textContent = `${grand.toLocaleString()} ج.م`;
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+    }
+
+    function openInvoice() {
+      if (!cart.length) {
+        showToast("⚠️ أضف منتجاً واحداً على الأقل لإصدار الفاتورة");
+        return;
+      }
+      toggleCart(false);
+      const sub = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const disc = discountApplied ? Math.round(sub * 0.15) : 0;
+      const grand = sub - disc;
+      const orderNo = "CSX-" + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById("invoiceContent").innerHTML = `
+        <div class="drawer-head" style="margin-bottom: 14px;">
+          <h3>🧾 فاتورة طلب إلكتروني — CarSphinx</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('invoiceModal')">✕</button>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+          <div>رقم الطلب: <strong style="color: var(--gold-light);">${orderNo}</strong></div>
+          <div>التاريخ: ${new Date().toLocaleDateString("ar-EG")}</div>
+        </div>
+        <div style="display: grid; gap: 8px; margin-bottom: 14px;">
+          ${cart.map(i => `
+            <div style="display: flex; justify-content: space-between; background: var(--bg-card); padding: 8px 12px; border-radius: 8px; font-size: 0.86rem;">
+              <span>${i.name} × ${i.qty}</span>
+              <strong>${(i.price * i.qty).toLocaleString()} ج.م</strong>
+            </div>
+          `).join("")}
+        </div>
+        <div class="summary-row"><span>المجموع الفرعي:</span><span>${sub.toLocaleString()} ج.م</span></div>
+        <div class="summary-row" style="color: var(--emerald);"><span>الخصم (${discountApplied ? "SPHINX15" : "لا يوجد"}):</span><span>-${disc.toLocaleString()} ج.م</span></div>
+        <div class="summary-total"><span>المبلغ المستحق:</span><span>${grand.toLocaleString()} ج.م</span></div>
+        <div style="display: flex; gap: 10px; margin-top: 16px;">
+          <button class="btn btn-gold" style="flex: 1;" onclick="window.print()">🖨️ طباعة الفاتورة</button>
+          <button class="btn btn-outline" onclick="closeModal('invoiceModal')">إغلاق</button>
+        </div>
+      `;
+      document.getElementById("invoiceModal").classList.add("open");
+    }
+
+    function renderSocial() {
+      const grid = document.getElementById("socialGrid");
+      grid.innerHTML = socialData.map((s, idx) => `
+        <div class="social-card">
+          <div class="social-top">
+            <div class="platform-name">${s.platform}</div>
+            <span class="badge">${s.badge}</span>
+          </div>
+          <div class="url-box">${s.url}</div>
+          <div class="script-box">${s.script}</div>
+          <div class="hashtags-text">${s.hashtags}</div>
+          <div class="card-actions">
+            <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">فتح الصفحة ↗</a>
+            <button class="btn btn-outline btn-sm" onclick="copyScript(${idx})">نسخ السكربت 📋</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function copyScript(idx) {
+      const text = `${socialData[idx].script}\n\n${socialData[idx].hashtags}`;
+      navigator.clipboard?.writeText(text);
+      showToast("📋 تم نسخ نص البوست والهاشتاجات");
+    }
+
+    function openSocialEditor() {
+      document.getElementById("tiktokUrlInput").value = socialData[0].url;
+      document.getElementById("instaUrlInput").value = socialData[1].url;
+      document.getElementById("fbUrlInput").value = socialData[2].url;
+      document.getElementById("socialModal").classList.add("open");
+    }
+
+    function saveSocialLinks() {
+      const t = normalizeUrl(document.getElementById("tiktokUrlInput").value);
+      const ig = normalizeUrl(document.getElementById("instaUrlInput").value);
+      const fb = normalizeUrl(document.getElementById("fbUrlInput").value);
+      if (t) socialData[0].url = t;
+      if (ig) socialData[1].url = ig;
+      if (fb) socialData[2].url = fb;
+      renderSocial();
+      renderSheets();
+      closeModal("socialModal");
+      showToast("✅ تم تحديث الروابط ورموز الـ QR");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function getQrImgUrl(data) {
+      return `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(data)}`;
+    }
+
+    function renderSheets() {
+      const storeUrl = normalizeUrl(document.getElementById("storeUrlInput").value) || "https://carsphinx-store.demo.eg";
+      const sheets = [
+        { num: "ورقة 1 / 4", title: "المتجر الإلكتروني (CarSphinx Store)", url: storeUrl, desc: "امسح الرمز لتصفح الكتالوج وتجربة السلة وكود الخصم SPHINX15" },
+        { num: "ورقة 2 / 4", title: "صفحة تيك توك (TikTok Reels)", url: socialData[0].url, desc: "فيديوهات الريلز الترويجية واستعراض المنتجات الذكية" },
+        { num: "ورقة 3 / 4", title: "صفحة إنستغرام (Instagram)", url: socialData[1].url, desc: "الهوية البصرية الفاخرة والمنشورات التفاعلية للمشروع" },
+        { num: "ورقة 4 / 4", title: "صفحة فيسبوك (Facebook Page)", url: socialData[2].url, desc: "الحملات الإعلانية وخدمة العملاء والطلبات المباشرة" }
+      ];
+
+      document.getElementById("sheetsGrid").innerHTML = sheets.map(sh => `
+        <div class="sheet-card">
+          <div class="sheet-num">${sh.num}</div>
+          <h4 style="font-size: 0.98rem;">${sh.title}</h4>
+          <div class="qr-wrap">
+            <img src="${getQrImgUrl(sh.url)}" alt="QR ${sh.title}" width="130" height="130" />
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); text-align: center;">${sh.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function updateProjectMeta() {
+      renderSheets();
+    }
+
+    function printSheets() {
+      const course = document.getElementById("courseName").value;
+      const prof = document.getElementById("profName").value;
+      const team = document.getElementById("teamNames").value;
+      const storeUrl = normalizeUrl(document.getElementById("storeUrlInput").value) || "https://carsphinx-store.demo.eg";
+
+      const pages = [
+        { title: "الورقة الأولى: الموقع الإلكتروني للمتجر (CarSphinx)", url: storeUrl, note: "متجر إلكتروني متكامل لإكسسوارات السيارات الذكية مع سلة مشتريات وكود خصم SPHINX15." },
+        { title: "الورقة الثانية: حساب تيك توك (TikTok)", url: socialData[0].url, note: socialData[0].script },
+        { title: "الورقة الثالثة: حساب إنستغرام (Instagram)", url: socialData[1].url, note: socialData[1].script },
+        { title: "الورقة الرابعة: صفحة فيسبوك (Facebook)", url: socialData[2].url, note: socialData[2].script }
+      ];
+
+      document.getElementById("printableArea").innerHTML = pages.map((p, idx) => `
+        <div class="print-page" dir="rtl" style="font-family: 'Cairo', sans-serif; display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="border-bottom: 2px solid #111; padding-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <h1 style="font-size: 24px; margin-bottom: 4px;">كارسفينكس — CarSphinx</h1>
+              <div style="font-size: 14px;">${course} • إشراف: <strong>${prof}</strong></div>
+            </div>
+            <div style="font-weight: 800; font-size: 16px;">ورقة تسليم (${idx + 1} من 4)</div>
+          </div>
+
+          <div style="text-align: center; margin: 24px 0;">
+            <h2 style="font-size: 22px; margin-bottom: 16px;">${p.title}</h2>
+            <img src="${getQrImgUrl(p.url)}" width="210" height="210" style="border: 2px solid #111; padding: 10px; border-radius: 12px;" />
+            <div style="margin-top: 12px; font-size: 14px; direction: ltr;">${p.url}</div>
+            <p style="max-width: 540px; margin: 16px auto 0; font-size: 15px; line-height: 1.8;">${p.note}</p>
+          </div>
+
+          <div style="border-top: 1px solid #444; padding-top: 12px; font-size: 13px; line-height: 1.7;">
+            <div><strong>فريق العمل المشارك:</strong> ${team}</div>
+            <div style="margin-top: 4px; color: #444;">العام الجامعي 2026</div>
+          </div>
+        </div>
+      `).join("");
+
+      window.print();
+    }
+
+    // Initialize
+    renderProducts();
+    renderSocial();
+    renderSheets();
+    updateCartUI();
+  </script>
+</body>
+</html>
